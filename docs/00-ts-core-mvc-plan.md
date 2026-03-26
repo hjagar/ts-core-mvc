@@ -2,22 +2,24 @@
 
 Este documento detalla la hoja de ruta para recrear la arquitectura de ASP.NET Core MVC (.NET 10) en TypeScript. El proyecto se divide en fases evolutivas para facilitar el aprendizaje y la implementación incremental.
 
-## Fase 1: Infraestructura de Host y Pipeline (Actual)
-El objetivo es establecer cómo se levanta el servidor y cómo fluyen las solicitudes.
+## Fase 1: Infraestructura de Host y Pipeline (Completada ✅)
+El objetivo era establecer cómo se levanta el servidor y cómo fluyen las solicitudes.
 
-### [User Story 1.1] Middleware de Manejo de Excepciones Global
+### [User Story 1.1] Middleware de Manejo de Excepciones Global ✅
 *   **Descripción**: Como desarrollador, quiero un lugar centralizado para capturar errores en el pipeline para evitar que el servidor se caiga y devolver respuestas 500 consistentes.
 *   **Implementación**: Crear un middleware `ExceptionHandler` que envuelva el `next()` en un `try/catch`.
 *   **Equivalencia .NET**: `app.UseExceptionHandler()`.
+*   **Documentación**: `docs/02-exception-handling.md`.
 
-### [User Story 1.2] Abstracción de WebApplication (Builder Pattern)
+### [User Story 1.2] Abstracción de WebApplication (Builder Pattern) ✅
 *   **Descripción**: Como desarrollador, quiero configurar mi servidor usando un patrón fluido similar a `WebApplication.CreateBuilder` para separar la configuración de la ejecución.
 *   **Implementación**: Crear una clase `WebApplication` y `WebApplicationBuilder`.
 *   **Equivalencia .NET**: `WebApplication` y `WebApplicationBuilder` (.NET 6-10).
+*   **Documentación**: `docs/03-web-application-builder.md`.
 
 ---
 
-## Fase 2: Inyección de Dependencias (DI)
+## Fase 2: Inyección de Dependencias (DI) (Siguiente)
 El motor que sustenta todo el framework de .NET.
 
 ### [User Story 2.1] Service Container Básico (Singleton/Transient)
@@ -73,6 +75,5 @@ Extensiones al ciclo de vida de la solicitud.
 ---
 
 ## Próximos Pasos (Backlog Inmediato)
-1.  **Refactor**: Implementar `User Story 1.1` (Exception Handler Middleware).
-2.  **Documentar**: Crear `docs/02-exception-handling.md`.
-3.  **Refactor**: Implementar `User Story 1.2` (WebApplication Builder).
+1.  **Fase 2**: Inyección de Dependencias.
+2.  **Refactor**: Implementar `ServiceCollection` en `WebApplicationBuilder`.
